@@ -1,0 +1,55 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ai-teacher-server
+  datasource:
+    url: jdbc:mysql://localhost:3306/ai_teacher?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jackson:
+    default-property-inclusion: non_null
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+auth:
+  token-expire-hours: 720
+
+sms:
+  provider: mock
+  code-expire-seconds: 300
+  mock:
+    return-debug-code: true
+  aliyun:
+    access-key-id: ""
+    access-key-secret: ""
+    endpoint: dysmsapi.aliyuncs.com
+    sign-name: ""
+    template-param-name: code
+    template-code:
+      REGISTER: ""
+      LOGIN: ""
+  tencent:
+    secret-id: ""
+    secret-key: ""
+    endpoint: sms.tencentcloudapi.com
+    sdk-app-id: ""
+    sign-name: ""
+    region: ap-guangzhou
+    sender-id: ""
+    extend-code: ""
+    template-id:
+      REGISTER: ""
+      LOGIN: ""
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
